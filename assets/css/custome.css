@@ -1,0 +1,125 @@
+@media only screen and (max-width: 600px) {
+
+    /* Pagination */
+    .pagination .page-item .page-link {
+        border-color: black;
+        color: blue;
+        font-size: 18px;
+        font-weight: 500;
+        padding: 5px 10px;
+    }
+
+    .card .card-body {
+        padding: 2% !important;
+    }
+
+    .cat-card {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .nav-up {
+        display: block !important;
+    }
+
+    .category {
+        padding: 2rem 2rem !important;
+    }
+
+    .hideitbtn {
+        display: block;
+    }
+
+    #myModal {
+        display: none;
+    }
+}
+
+@media only screen and (min-width: 600px) {
+    .nav-up {
+        display: block !important;
+    }
+
+    .hideitbtn {
+        display: block;
+    }
+
+    #myModal {
+        display: none;
+    }
+}
+
+/* Medium devices (landscape tablets, 768px and up) */
+@media only screen and (min-width: 768px) {
+    .nav-up {
+        display: block !important;
+    }
+
+    .hideitbtn {
+        display: block;
+    }
+
+    #myModal {
+        display: none;
+    }
+}
+
+@media only screen and (min-width: 992px) {
+    .nav-up {
+        display: none !important;
+    }
+
+    .hideitbtn {
+        display: none;
+    }
+
+    #myModal {
+        display: block;
+    }
+}
+
+/* Extra large devices (large laptops and desktops, 1200px and up) */
+@media only screen and (min-width: 1200px) {
+    .nav-up {
+        display: none !important;
+    }
+
+    .hideitbtn {
+        display: none;
+    }
+
+    #myModal {
+        display: block;
+    }
+}
+
+/* Universal CSS */
+.goog-te-gadget {
+    visibility: collapse;
+    display: inline-flex;
+}
+
+.goog-te-gadget div {
+    visibility: visible;
+}
+
+.goog-logo-link {
+    display: none !important;
+}
+
+.goog-te-combo {
+    font-size: 15px;
+    background-color: transparent;
+    color: white;
+    font-weight: 600;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    border: none;
+}
+
+.goog-te-combo:focus {
+    background-color: black;
+    border: none;
+}
