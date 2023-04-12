@@ -11,7 +11,7 @@ if (isset($_POST['submit'])) {
             $postid = intval($_GET['nid']);
             $myDate = date("Y-m-d G:i:s");
 
-            $query = mysqli_query($con, "insert into comments(postId,name,email,comment,postingDate) values('$postid','$name','$email','$comment','$myDate')");
+            $query = mysqli_query($con, "insert into comments(postId,name,email,comment,PostingDate) values('$postid','$name','$email','$comment','$myDate')");
             if ($query) :
                 echo "<script>alert('comment successfully submit. Comment will be display after admin review ');</script>";
                 unset($_SESSION['token']);
@@ -141,7 +141,7 @@ if (!isset($_SESSION['token'])) {
                                                                             <?php echo htmlentities($row['name']); ?>
                                                                         </p>
                                                                         <p class="fs-12 mt-1 line-height-xs mr-1">
-                                                                            <?php echo date("M d, Y ", strtotime($row['postingDate'])); ?>
+                                                                            <?php echo date("M d, Y ", strtotime($row['PostingDate'])); ?>
                                                                             (<?php include("include/get_time.php"); ?>)
                                                                         </p>
                                                                     </div>

@@ -1,5 +1,5 @@
 <?php
-$thisPage='Unapproved Comments';
+$thisPage = 'Unapproved Comments';
 
 include('../config.php');
 
@@ -19,7 +19,7 @@ if (strlen($_SESSION['login']) == 0) {
     }
 
     // Code for deletion
-    if(isset($_GET['rid'])){
+    if (isset($_GET['rid'])) {
         $id = intval($_GET['rid']);
         $query = mysqli_query($con, "DELETE FROM comments WHERE id='$id'");
         $msg = "Category deleted forever";
@@ -91,7 +91,7 @@ if (strlen($_SESSION['login']) == 0) {
                                             </thead>
                                             <tbody>
                                                 <?php
-                                                $query = mysqli_query($con, "SELECT comments.id,comments.name,comments.status,comments.email,comments.postingDate,comments.comment,newsposts.id as postid,newsposts.PostTitle from  comments join newsposts on newsposts.id=comments.postId where comments.Is_Active=0");
+                                                $query = mysqli_query($con, "SELECT comments.id,comments.name,comments.email,comments.PostingDate,comments.Is_Active,comments.comment,newsposts.id as postid,newsposts.PostTitle from  comments join newsposts on newsposts.id=comments.postId where comments.Is_Active=0");
                                                 $cnt = 1;
                                                 while ($row = mysqli_fetch_array($query)) {
                                                 ?>
@@ -101,7 +101,7 @@ if (strlen($_SESSION['login']) == 0) {
                                                         <td><?php echo htmlentities($row['name']); ?></td>
                                                         <td><?php echo htmlentities($row['email']); ?></td>
                                                         <td><?php echo htmlentities($row['comment']); ?></td>
-                                                        <td><?php $st = $row['status'];
+                                                        <td><?php $st = $row['Is_Active'];
 
                                                             echo "Wating for approval";
 
@@ -109,7 +109,7 @@ if (strlen($_SESSION['login']) == 0) {
 
 
                                                         <td><a href="edit-post.php?pid=<?php echo htmlentities($row['postid']); ?>"><?php echo htmlentities($row['PostTitle']); ?></a> </td>
-                                                        <td><?php echo htmlentities($row['postingDate']); ?></td>
+                                                        <td><?php echo htmlentities($row['PostingDate']); ?></td>
                                                         <td>
                                                             <?php if ($st != '0') : ?>
                                                                 <a href="unapprove-comment.php?disid=<?php echo htmlentities($row['id']); ?>" title="Disapprove this comment"><i class="ion-arrow-return-right" style="color: #29b6f6;"></i></a>

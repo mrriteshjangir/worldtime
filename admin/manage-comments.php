@@ -90,7 +90,7 @@
                                             </thead>
                                             <tbody>
                                                 <?php
-                                                $query = mysqli_query($con, "Select comments.id,  comments.name,comments.email,comments.postingDate,comments.comment,newsposts.id as postid,newsposts.PostTitle from  comments join newsposts on newsposts.id=comments.postId where comments.Is_Active=1");
+                                                $query = mysqli_query($con, "Select comments.id,comments.Is_Active,comments.name,comments.email,comments.PostingDate,comments.comment,newsposts.id as postid,newsposts.PostTitle from  comments join newsposts on newsposts.id=comments.postId where comments.Is_Active=1");
                                                 $cnt = 1;
                                                 while ($row = mysqli_fetch_array($query)) {
                                                 ?>
@@ -100,7 +100,7 @@
                                                         <td><?php echo htmlentities($row['name']); ?></td>
                                                         <td><?php echo htmlentities($row['email']); ?></td>
                                                         <td><?php echo htmlentities($row['comment']); ?></td>
-                                                        <td><?php $st = $row['status'];
+                                                        <td><?php $st = $row['Is_Active'];
                                                             if ($st == '0') :
                                                                 echo "Wating for approval";
                                                             else :
@@ -108,7 +108,7 @@
                                                             endif;
                                                             ?></td>
                                                         <td><a href="edit-post.php?pid=<?php echo htmlentities($row['postid']); ?>"><?php echo htmlentities($row['PostTitle']); ?></a> </td>
-                                                        <td><?php echo htmlentities($row['postingDate']); ?></td>
+                                                        <td><?php echo htmlentities($row['PostingDate']); ?></td>
                                                         <td>
                                                             <?php if ($st == 0) : ?>
                                                                 <a href="manage-comments.php?disid=<?php echo htmlentities($row['id']); ?>" title="Disapprove this comment"><i class="ion-arrow-return-right" style="color: #29b6f6;"></i></a>

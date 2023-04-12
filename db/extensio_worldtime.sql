@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 12, 2023 at 05:17 PM
+-- Generation Time: Apr 12, 2023 at 05:52 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -84,7 +84,7 @@ CREATE TABLE `comments` (
   `name` varchar(120) DEFAULT NULL,
   `email` varchar(150) DEFAULT NULL,
   `comment` mediumtext DEFAULT NULL,
-  `postingDate` timestamp NULL DEFAULT NULL,
+  `PostingDate` timestamp NULL DEFAULT NULL,
   `Is_Active` int(1) DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
@@ -92,8 +92,8 @@ CREATE TABLE `comments` (
 -- Dumping data for table `comments`
 --
 
-INSERT INTO `comments` (`id`, `postId`, `name`, `email`, `comment`, `postingDate`, `Is_Active`) VALUES
-(1, '2', 'Ritesh', 'ritesh@gbbsk.com', 'Hjnsmksbsb', '2023-03-21 21:27:31', 0);
+INSERT INTO `comments` (`id`, `postId`, `name`, `email`, `comment`, `PostingDate`, `Is_Active`) VALUES
+(1, '2', 'Ritesh', 'ritesh@gbbsk.com', 'Hjnsmksbsb', '2023-03-21 21:27:31', 1);
 
 -- --------------------------------------------------------
 
@@ -216,7 +216,7 @@ INSERT INTO `visiters` (`id`, `visiterIp`, `visiterCity`, `visiterRegion`, `visi
 (1, '103.155.210.99', 'Nagpur', 'Maharashtra', 'India', 440018, 21.1161, 79.0706, '2023-03-22 00:20:13'),
 (2, '88.99.99.104', 'Falkenstein', 'Saxony', 'Germany', 8223, 50.475, 12.365, '2023-04-05 21:23:59'),
 (3, '27.7.132.53', 'Bengaluru', 'Karnataka', 'India', 560001, 12.9634, 77.5855, '2023-04-11 21:57:30'),
-(4, '27.7.102.181', 'Bengaluru', 'Karnataka', 'India', 560076, 12.9634, 77.5855, '2023-04-12 20:25:48');
+(4, '27.7.102.181', 'Bengaluru', 'Karnataka', 'India', 560076, 12.9634, 77.5855, '2023-04-12 21:18:51');
 
 -- --------------------------------------------------------
 
