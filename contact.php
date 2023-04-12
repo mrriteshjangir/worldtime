@@ -1,6 +1,6 @@
 <?php
 include('./config.php');
-$AdminEmail = 'test.extension.team@gmail.com';
+$AdminEmail = 'extensionitsolutions@gmail.com';
 
 if (isset($_POST['submit'])) {
   $usrName = mysqli_real_escape_string($con, $_POST['Name']);
@@ -13,19 +13,15 @@ if (isset($_POST['submit'])) {
   $subject = "Thank You " . $usrName;
 
   $headers = "From:" . $AdminEmail . "\r\n";
-  $headers .= "MIME-Version: 1.0\r\n";
-  $headers .= "Content-Type: text/html; charset=ISO-8859-1\r\n";
 
-  $retval = mail($to, $subject, $body, $headers);
-
-  if ($retval == TRUE) {
+  // send email
+  if (mail($to, $subject, $body, $headers)) {
     $query = mysqli_query($con, "INSERT INTO responses (usrName,emailId,msgBody,PostingDate) 
     VALUES ('$usrName','$to','$msgBody','$myDate')");
     if ($query) {
       $msg = "Thank You for connecting with us ! Our team will contect you back shortly. ";
     } else {
       $error = "Something went wrong . Please try again.";
-      
     }
   } else {
     $error = "Email is not correct, Check & Try Agin !";
@@ -67,47 +63,47 @@ if (isset($_POST['submit'])) {
                   $query = mysqli_query($con, "select PageTitle,Description from webpages where PageName='$pagetype'");
                   while ($row = mysqli_fetch_array($query)) {
                   ?>
-                  <h1 class="mt-2 text-center">
-                    <?php echo htmlentities($row['PageTitle']) ?>
-                  </h1>
-                  <div class="post-comment-section">
-                    <div class="row">
-                      <div class="col-lg-12 mb-5 mb-sm-2">
-                        <p><?php echo $row['Description']; ?></p>
-                      <h1 class="mt-5 text-center mb-5">
-                        Share Feedback
-                      </h1>
-                      <form class="form-horizontal" name="response" method="post">
-                        <div class="row">
-                          <div class="col-sm-12">
-                            <div class="form-group">
-                              <textarea class="form-control textarea" name="Message" placeholder="Comment *" id="message"></textarea>
+                    <h1 class="mt-2 text-center">
+                      <?php echo htmlentities($row['PageTitle']) ?>
+                    </h1>
+                    <div class="post-comment-section">
+                      <div class="row">
+                        <div class="col-lg-12 mb-5 mb-sm-2">
+                          <p><?php echo $row['Description']; ?></p>
+                          <h1 class="mt-5 text-center mb-5">
+                            Share Feedback
+                          </h1>
+                          <form class="form-horizontal" name="response" method="post">
+                            <div class="row">
+                              <div class="col-sm-12">
+                                <div class="form-group">
+                                  <textarea class="form-control textarea" name="Message" placeholder="Comment *" id="message"></textarea>
+                                </div>
+                              </div>
                             </div>
-                          </div>
+                            <div class="row">
+                              <div class="col-sm-6">
+                                <div class="form-group">
+                                  <input type="text" name="Name" class="form-control" id="name" aria-describedby="name" placeholder="Name *" />
+                                </div>
+                              </div>
+                              <div class="col-sm-6">
+                                <div class="form-group">
+                                  <input type="email" name="Email" class="form-control" id="email" aria-describedby="email" placeholder="Email *" />
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-sm-12">
+                                <div class="form-group">
+                                  <button type="submit" name="submit" class="btn btn-lg btn-dark font-weight-bold mt-3">Send Message</button>
+                                </div>
+                              </div>
+                            </div>
+                          </form>
                         </div>
-                        <div class="row">
-                          <div class="col-sm-6">
-                            <div class="form-group">
-                              <input type="text" name="Name" class="form-control" id="name" aria-describedby="name" placeholder="Name *" />
-                            </div>
-                          </div>
-                          <div class="col-sm-6">
-                            <div class="form-group">
-                              <input type="email" name="Email" class="form-control" id="email" aria-describedby="email" placeholder="Email *" />
-                            </div>
-                          </div>
-                        </div>
-                        <div class="row">
-                          <div class="col-sm-12">
-                            <div class="form-group">
-                              <button type="submit" name="submit" class="btn btn-lg btn-dark font-weight-bold mt-3">Send Message</button>
-                            </div>
-                          </div>
-                        </div>
-                      </form>
                       </div>
                     </div>
-                  </div>
                   <?php } ?>
                 </div>
               </div>
