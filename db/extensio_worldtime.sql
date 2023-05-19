@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 12, 2023 at 05:52 PM
+-- Generation Time: May 05, 2023 at 07:16 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -111,6 +111,13 @@ CREATE TABLE `members` (
   `Is_Active` int(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
+--
+-- Dumping data for table `members`
+--
+
+INSERT INTO `members` (`id`, `Name`, `Designation`, `Image`, `PostingDate`, `UpdationDate`, `Is_Active`) VALUES
+(1, 'Ritesh', 'ABC XYZ', 'TEAM-1683306887jpeg', '2023-05-05 17:04:57', '2023-05-05 17:14:47', 1);
+
 -- --------------------------------------------------------
 
 --
@@ -216,7 +223,8 @@ INSERT INTO `visiters` (`id`, `visiterIp`, `visiterCity`, `visiterRegion`, `visi
 (1, '103.155.210.99', 'Nagpur', 'Maharashtra', 'India', 440018, 21.1161, 79.0706, '2023-03-22 00:20:13'),
 (2, '88.99.99.104', 'Falkenstein', 'Saxony', 'Germany', 8223, 50.475, 12.365, '2023-04-05 21:23:59'),
 (3, '27.7.132.53', 'Bengaluru', 'Karnataka', 'India', 560001, 12.9634, 77.5855, '2023-04-11 21:57:30'),
-(4, '27.7.102.181', 'Bengaluru', 'Karnataka', 'India', 560076, 12.9634, 77.5855, '2023-04-12 21:18:51');
+(4, '27.7.102.181', 'Bengaluru', 'Karnataka', 'India', 560076, 12.9634, 77.5855, '2023-04-12 21:18:51'),
+(5, '27.4.87.102', 'Bengaluru', 'Karnataka', 'India', 560001, 12.9634, 77.5855, '2023-05-05 22:35:21');
 
 -- --------------------------------------------------------
 
@@ -325,7 +333,7 @@ ALTER TABLE `comments`
 -- AUTO_INCREMENT for table `members`
 --
 ALTER TABLE `members`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `newsposts`
@@ -349,7 +357,7 @@ ALTER TABLE `subcategorys`
 -- AUTO_INCREMENT for table `visiters`
 --
 ALTER TABLE `visiters`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `webpages`

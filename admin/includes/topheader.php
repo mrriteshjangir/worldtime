@@ -21,7 +21,7 @@
 		            			<ul class="nav navbar-nav navbar-right">
 		            				<li class="dropdown user-box">
 		            					<a href="" class="dropdown-toggle waves-effect user-link" data-toggle="dropdown" aria-expanded="true">
-		            						<img src="postimages/back.jpeg" alt="user-img" class="img-circle user-img">
+		            						<img src="assets/images/logos/user.png" alt="user-img" class="img-circle user-img">
 		            					</a>
 		            					<ul class="dropdown-menu dropdown-menu-right arrow-dropdown-menu arrow-menu-right user-list notify-list">
 		            						<li>

@@ -53,7 +53,7 @@
                         </div>
                         <!-- end row -->
                         <div class="row">
-                            <a href="manage-team">
+                            <a href="manage-team.php">
                                 <div class="col-lg-4 col-md-4 col-sm-6">
                                     <div class="card-box widget-box-one">
                                         <i class="mdi mdi-chart-areaspline widget-one-icon"></i>
@@ -67,7 +67,7 @@
                                     </div>
                                 </div>
                             </a>
-                            <a href="manage-categories">
+                            <a href="manage-categories.php">
                                 <div class="col-lg-4 col-md-4 col-sm-6">
                                     <div class="card-box widget-box-one">
                                         <i class="mdi mdi-chart-areaspline widget-one-icon"></i>
@@ -82,7 +82,7 @@
                                 </div>
                             </a>
                             <!-- end col -->
-                            <a href="manage-subcategories">
+                            <a href="manage-subcategories.php">
                                 <div class="col-lg-4 col-md-4 col-sm-6">
                                     <div class="card-box widget-box-one">
                                         <i class="mdi mdi-layers widget-one-icon"></i>
@@ -97,7 +97,7 @@
                                 </div>
                                 <!-- end col -->
                             </a>
-                            <a href="manage-posts">
+                            <a href="manage-posts.php">
                                 <div class="col-lg-4 col-md-4 col-sm-6">
                                     <div class="card-box widget-box-one">
                                         <i class="mdi mdi-layers widget-one-icon"></i>
@@ -113,7 +113,7 @@
                                 <!-- end col -->
                             </a>
 
-                            <a href="trash-posts">
+                            <a href="trash-posts.php">
                                 <div class="col-lg-4 col-md-4 col-sm-6">
                                     <div class="card-box widget-box-one">
                                         <i class="mdi mdi-layers widget-one-icon"></i>
