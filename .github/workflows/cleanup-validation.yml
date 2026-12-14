@@ -1,0 +1,19 @@
+name: PHP cleanup validation
+on:
+  push:
+    branches: [review/config-cleanup]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify runner PHP runtime
+        run: php --version
+      - name: Lint PHP sources
+        run: find . -name '*.php' -print0 | xargs -0 -n 1 php -l
